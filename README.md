@@ -1,118 +1,74 @@
-# Cafetería D'Mona ☕
+# Cafetería D'Mona
 
-Sitio web oficial de la **Cafetería D'Mona**, ubicada en **Cartago, Costa Rica**, al costado sur de la Basílica de los Ángeles. Un espacio *pet friendly* con vista privilegiada al atardecer, postres artesanales y la mejor torta chilena de la zona.
+Sitio web de una cafetería de Cartago, Costa Rica, frente a la Basílica de los Ángeles. Presenta el lugar, los postres, el horario y cómo llegar, y lleva al cliente a reservar o hacer un pedido.
 
-Sitio **100 % estático** construido con HTML, CSS y JavaScript puros. Sin frameworks, sin paso de build, sin dependencias.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat)
+![JavaScript sin dependencias](https://img.shields.io/badge/JavaScript-sin%20dependencias-F7DF1E?style=flat&logo=javascript&logoColor=black)
+![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-2EA44F?style=flat)
 
----
+![Portada del sitio de la Cafetería D'Mona](.github/portada.webp)
 
-## ✨ Características
+## Qué hace
 
-| Sección | Contenido |
+- **Portada a pantalla completa** con acceso directo a contacto y al espacio.
+- **Presentación del lugar**: historia, ambiente, torta chilena, postres y planes para cada visita.
+- **Galería tipo carrusel** con avance automático, flechas, puntos, teclado y gestos táctiles.
+- **Ubicación** con mapa integrado y enlaces a Waze y Google Maps.
+- **Horario por día**, con el lunes marcado como cerrado.
+- **Contacto directo** para reservas, consultas y pedidos para llevar.
+- **Menú móvil** adaptado a pantallas pequeñas.
+
+## Decisiones técnicas
+
+- **Cero dependencias.** HTML, CSS y JavaScript puros: no hay instalación, compilación ni paquetes que mantener.
+- **Un solo archivo de JavaScript**, aislado en una función para no dejar variables globales.
+- **Carrusel respetuoso**: se detiene al pasar el mouse o al recibir el foco del teclado, y espera antes de reanudar si se usa una flecha.
+- **Imágenes de la galería y mapa con carga diferida.**
+
+## Tecnologías
+
+| Área | Detalle |
 | --- | --- |
-| **Inicio** | Hero a pantalla completa con la vista del espacio. |
-| **Nosotros** | Historia de la cafetería y su ubicación privilegiada. |
-| **Experiencia** | "Lo que nos distingue": espacio, torta chilena, postres y atardeceres. |
-| **Galería** | Carrusel de imágenes con autoplay, flechas, puntos y soporte táctil/swipe. |
-| **Ubicación** | Mapas y Waze con la dirección exacta al sur de la Basílica. |
-| **Horario** | Tabla de horarios por día (lunes cerrado). |
-| **Contacto** | WhatsApp directo para reservas, consultas y pedidos para llevar. |
+| Estructura | HTML5 semántico |
+| Estilos | CSS3 con variables, Flexbox, Grid y animaciones |
+| Interacción | JavaScript sin librerías |
+| Tipografía | Cormorant Garamond e Inter, desde Google Fonts |
 
-### Interactividad (JavaScript vanilla)
-- **Header** que cambia de estado al hacer scroll (`class="scrolled"`).
-- **Menú móvil** con botón hamburguesa, `aria-expanded` y overlay.
-- **Carrusel de galería** con:
-  - Autoplay de 4.2 s que se pausa al pasar el mouse o al enfocar.
-  - Navegación con flechas, puntos indicadores y **teclado** (← →).
-  - **Swipe táctil** con umbral de 40 px.
-  - Loop infinito con índice modular.
-- **Año del copyright** autogenerado en el footer.
+## Estructura
 
----
+```text
+├── index.html              Contenido completo del sitio
+└── assets/
+    ├── css/styles.css      Estilos y diseño adaptable
+    ├── js/main.js          Encabezado, menú móvil y carrusel
+    └── img/                Logo, portada y galería
+```
 
-## 🛠️ Tecnologías
+## Ejecutar en local
 
-| Capa | Detalle |
-| --- | --- |
-| Estructura | **HTML5** semántico, con `<section id>` para ancla por navegación |
-| Estilos | **CSS3** moderno — variables, `flexbox`/`grid`, animaciones y diseño responsivo |
-| Interactividad | **JavaScript (ES5+)** vanilla, sin librerías |
-| Tipografías | **Cormorant Garamond** (serif) + **Inter** (sans) vía Google Fonts |
-| Imágenes | **JPG / PNG** optimizados para la galería y el logo |
-| Deployment | **Vercel** (CDN global, HTTPS automático) |
-| Hosting del código | **GitHub** |
-
-**Cero dependencias.** Sin `package.json`, sin `node_modules`, sin proceso de compilación.
-
----
-
-## 🚀 Ejecutar el proyecto
-
-No requiere instalación. Es HTML estático puro.
-
-### Opción 1 — Abrir directamente
-
-Haz doble clic en `index.html` y se abrirá en tu navegador.
-
-### Opción 2 — Servidor local (recomendado)
+Basta con abrir `index.html`. Para usar un servidor local:
 
 ```bash
-# Con Python
+git clone https://github.com/bbaltodanodev-lang/cafeteria-dmona.git
+cd cafeteria-dmona
 python -m http.server 8000
-
-# Con Node.js
-npx serve .
-
-# Con PHP
-php -S localhost:8000
 ```
 
-Luego abre <http://localhost:8000>.
+Queda en `http://localhost:8000`. Con Node.js también sirve `npx serve .`.
 
-### Opción 3 — Abrir en VS Code
+## Accesibilidad
 
-Instala la extensión **Live Server** y haz clic derecho sobre `index.html` → *Open with Live Server*.
+- Página en español, con encabezados ordenados y navegación identificada.
+- El botón del menú anuncia si está abierto o cerrado con `aria-expanded`.
+- Texto alternativo en las imágenes de contenido y etiquetas en los controles del carrusel.
 
----
+## Licencia
 
-## 📁 Estructura
+MIT. Ver [LICENSE](./LICENSE).
 
-```
-cafeteria-dmona/
-├── index.html                  # Documento único (estructura y contenido)
-├── assets/
-│   ├── css/
-│   │   └── styles.css          # Estilos completos del sitio
-│   ├── js/
-│   │   └── main.js             # Header, menú móvil y carrusel
-│   └── img/
-│       ├── logo.png            # Logo principal
-│       ├── logo-256.png        # Logo cuadrado (PWA / apple-touch-icon)
-│       ├── favicon.ico
-│       ├── hero.jpg            # Fondo del hero
-│       ├── espacio.jpg         # Vista del espacio
-│       ├── noche.jpg           # Ambiente nocturno
-│       ├── postres.jpg         # Postres artesanales
-│       ├── torta.jpg           # Torta chilena
-│       └── galeria-1..7.jpg    # Imágenes de la galería
-├── .gitignore
-└── README.md
-```
+## Autor
 
----
+**Bernal Baltodano**, ingeniero de sistemas y desarrollador full stack en Costa Rica.
 
-## 🔗 Enlaces del sitio
-
-- **Ubicación:** al costado sur de la Basílica de los Ángeles, Cartago, Costa Rica
-- **WhatsApp:** Reservas, consultas y pedidos para llevar
-- **Navegación:** Waze y Google Maps con la ubicación integrada
-
----
-
-## 📄 Licencia
-
-MIT — ver [LICENSE](./LICENSE).
-
----
-
-**Desarrollado por** Bernal Baltodano Leiva · [@bbaltodanodev-lang](https://github.com/bbaltodanodev-lang)
+[Portafolio](https://bbaltodano-portafolio.vercel.app) · [LinkedIn](https://www.linkedin.com/in/bernal-baltodano) · [GitHub](https://github.com/bbaltodanodev-lang)
